@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rhode Beauty - Contact</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<header>
+    <h1>rhode</h1>
+    <p>Beauty, made simple.</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+
+<section class="contact">
+
+    <h2>Contact Us</h2>
+    <p>We would love to hear from you!</p>
+
+    <form id="contactForm" onsubmit="sendMessage(event)">
+
+        <label>Your Name:</label>
+        <input type="text" placeholder="Enter your name" required>
+
+        <label>Your Email:</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Your Message:</label>
+        <textarea rows="5"
+        placeholder="Write your message here"
+        required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+    <div id="thankYou" style="display:none; text-align:center; padding:30px;">
+        <h2>Thank You! 💗</h2>
+        <p>Thank you for contacting Rhode Beauty!</p>
+        <p>Your feedback means so much to us.</p>
+        <p>We appreciate you choosing Rhode. Enjoy the Rhode experience!</p>
+    </div>
+
+</section>
+
+<section>
+
+<h2>Connect with Rhode</h2>
+
+<div class="social-container">
+
+    <div class="social-item">
+        <img src="images/images/ig.jpg" alt="Instagram">
+        <p>@rhode.beauty</p>
+    </div>
+
+    <div class="social-item">
+        <img src="images/images/tt1.jpg" alt="TikTok">
+        <p>@rhodebeauty</p>
+    </div>
+
+    <div class="social-item">
+        <img src="images/images/faceb.jpg" alt="Facebook">
+        <p>Rhode Beauty</p>
+    </div>
+
+    <div class="social-item">
+        <img src="images/images/pint.jpg" alt="Pinterest">
+        <p>@rhodebeauty</p>
+    </div>
+
+    <div class="social-item">
+        <img src="images/images/Twitter X - Copy.jpg" alt="X">
+        <p>@rhodebeauty</p>
+    </div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Rhode Beauty. All rights reserved.</p>
+</footer>
+<script>
+document.querySelector("form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.querySelector("form").parentElement.innerHTML = `
+        <div style="text-align:center; padding:40px;">
+            <h2>Thank You! 💗</h2>
+            <p>Thank you for contacting Rhode Beauty!</p>
+            <p>Your feedback means so much to us.</p>
+            <p>We appreciate you for choosing Rhode. Enjoy the Rhode experience!</p>
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>

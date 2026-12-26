@@ -1,0 +1,228 @@
+
+/* General styling */
+
+body {
+    background-color: #bdbdbd;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333333;
+}
+
+/* Header */
+
+header {
+    background-color: #555555;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 45px;
+    margin: 5px;
+    color: white;
+    letter-spacing: 4px;
+}
+
+/* Navigation */
+
+nav {
+    background-color: #444444;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px 20px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #cccccc;
+}
+
+/* Main sections */
+
+main {
+    padding: 25px;
+}
+
+.welcome {
+    text-align: center;
+    padding: 50px 15px;
+    background-color: #e5e5e5;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 30px;
+}
+
+/* Search */
+
+.search {
+    text-align: center;
+    margin: 30px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: 1px solid #999999;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* Buttons */
+
+button, .button {
+    background-color: #555555;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .button:hover {
+    background-color: #222222;
+}
+
+/* Products */
+
+.center {
+    text-align: center;
+}
+
+.product-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.product {
+    background-color: #eeeeee;
+    width: 220px;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.product img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.product h3 {
+    font-size: 17px;
+}
+
+/* About */
+
+.about {
+    background-color: #eeeeee;
+    padding: 25px;
+    text-align: center;
+}
+
+.about img {
+    width: 250px;
+    max-width: 100%;
+}
+
+/* Order and contact forms */
+
+.order, .contact {
+    background-color: #eeeeee;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.order h2, .contact h2 {
+    text-align: center;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    background-color: #444444;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* Phone screen */
+
+@media screen and (max-width: 600px) {
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    .product {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+
+}
+.social-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 45px;
+    flex-wrap: wrap;
+    margin: 45px auto;
+}
+
+.social-item {
+    width: 100px;
+    text-align: center;
+}
+
+.social-item img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    mix-blend-mode: multiply;
+}
+
+
+.social-item p {
+    font-size: 13px;
+    margin-top: 12px;
+    white-space: nowrap;
+}

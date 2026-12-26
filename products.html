@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rhode | Products</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .shop-title {
+            text-align: center;
+            padding: 30px;
+        }
+
+        #searchInput {
+            width: 80%;
+            max-width: 400px;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            font-size: 15px;
+            margin-top: 15px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .product {
+            text-align: center;
+            background: #f5f2ef;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .product img {
+            width: 100%;
+            height: 280px;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        }
+
+        .product button,
+        #orderForm button {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .extra-product { 
+            display: none;
+        }
+
+        #orderForm {
+            display: none;
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 25px;
+            background: #f5f2ef;
+            border-radius: 12px;
+        }
+
+        #orderForm input,
+        #orderForm textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 600px) {
+            .products {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>rhode</h1>
+    <p>Beauty, made simple.</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+     <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="shop-title">
+    <h2>SHOP ALL</h2>
+    <p>Discover your beauty favourites.</p>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search Rhode products..."
+        onkeyup="searchProducts()"
+    >
+</div>
+
+<div class="products" id="productList">
+
+    <!-- FIRST FOUR PRODUCTS: SHOWN INITIALLY -->
+
+    <div class="product">
+        <img src="images/images/Rhode Peptide Lip Tint Swatches .jpg" alt="Peptide Lip Tint">
+        <h3>Peptide Lip Tint</h3>
+        <p>$18</p>
+        <button onclick="showOrder('Peptide Lip Tint')">Buy Now</button>
+    </div>
+
+    <div class="product">
+        <img src="images/images/blush.jpg" alt="Pocket Blush">
+        <h3>Pocket Blush</h3>
+        <p>$24</p>
+        <button onclick="showOrder('Pocket Blush')">Buy Now</button>
+    </div>
+
+    <div class="product">
+        <img src="images/images/Rhode glazing milk.jpg" alt="Glazing Milk">
+        <h3>Glazing Milk</h3>
+        <p>$25</p>
+        <button onclick="showOrder('Glazing Milk')">Buy Now</button>
+    </div>
+
+    <div class="product">
+        <img src="images/images/a2.jpg" alt="Eye Patches">
+        <h3>Eye Patches</h3>
+        <p>$25</p>
+        <button onclick="showOrder('Eye Patches')">Buy Now</button>
+    </div>
+
+    <div class="product">
+        <img src="images/images/toner1.jpg" alt="Toner">
+        <h3>Toner</h3>
+        <p>$28</p>
+        <button onclick="showOrder('Toner')">Buy Now</button>
+    </div>
+
+    <div class="product">
+        <img src="images/images/Rhodesia peptide lip tint.jpg" alt="Peptide Lip Treatment">
+        <h3>Peptide Lip Treatment</h3>
+        <p>$18</p>
+        <button onclick="showOrder('Peptide Lip Treatment')">Buy Now</button>
+    </div>
+    <!-- EXTRA PRODUCTS: HIDDEN UNTIL SEARCHED -->
+
+    <div class="product extra-product">
+        <img src="images/images/liner.jpg" alt="lip liner">
+        <h3>lip liner</h3>
+        <p>$24</p>
+        <button onclick="showOrder('lip liner')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/rhode.jpg" alt="highlight milk">
+        <h3>Highlight milk</h3>
+        <p>$28</p>
+        <button onclick="showOrder('highlight milk')">Buy Now</button>
+    </div>
+     <div class="product extra-product">
+        <img src="images/images/glazing mist.jpg" alt="Glazing mist">
+        <h3>Glazing mist</h3>
+        <p>$30</p>
+        <button onclick="showOrder('glazing mist')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/Barrier Restore Cream.jpg" alt="Barrier restore cream">
+        <h3>Barrier restore cream</h3>
+        <p>$30</p>
+        <button onclick="showOrder('Barrier restore cream')">Buy Now</button>
+    </div>
+     <div class="product extra-product">
+        <img src="images/images/Barrier Butter.jpg" alt="Barrier butter">
+        <h3>Barrier butter</h3>
+        <p>$36</p>
+        <button onclick="showOrder('Barrier butter')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/Pineapple Refreshe.jpg" alt="pineapple refresh">
+        <h3>pineapple refresh</h3>
+        <p>$30</p>
+        <button onclick="showOrder('pineapple refresh')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/pineapple refresh cleanser.jpg" alt="pineapple refresh cleanser">
+        <h3>pineapple refresh cleanser</h3>
+        <p>$30</p>
+        <button onclick="showOrder('pineapple refresh cleanser')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/caffeine reset.jpg" alt="caffeine reset">
+        <h3>caffeine reset</h3>
+        <p>$38</p>
+        <button onclick="showOrder('caffeine reset')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/peptide lip boost.jpg" alt="peptide lip boost">
+        <h3>peptide lip boost</h3>
+        <p>$23</p>
+        <button onclick="showOrder('peptide lip boost')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/pocket bronze.jpg" alt="pocket bronzer">
+        <h3>pocket bronzer</h3>
+        <p>$25</p>
+        <button onclick="showOrder('pocket bronzer')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/pocket pearl monaco.jpg" alt="pocket pearl">
+        <h3>pocket pearl</h3>
+        <p>$16</p>
+        <button onclick="showOrder('pocket pearl')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/spot wear.jpg" alt="spot wear">
+        <h3>spot wear</h3>
+        <p>$16</p>
+        <button onclick="showOrder('spot wear')">Buy Now</button>
+    </div>
+     <div class="product extra-product">
+        <img src="images/images/pocket Brush.jpg" alt="pocket brush">
+        <h3>pocket brush</h3>
+        <p>$27</p>
+        <button onclick="showOrder('pocket brush')">Buy Now</button>
+    </div>
+     <div class="product extra-product">
+        <img src="images/images/Rhode phone case.jpg" alt="phone case">
+        <h3>phone case</h3>
+        <p>$36</p>
+        <button onclick="showOrder('phone case')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/phone case2.jpg" alt="Rhode lip case">
+        <h3>Rhode lip case</h3>
+        <p>$40</p>
+        <button onclick="showOrder('Rhode lip case')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/phonecase3.jpg" alt="Rhode phone case">
+        <h3>Rhode phone case</h3>
+        <p>$39</p>
+        <button onclick="showOrder('Rhode phone case')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/spot case.jpg" alt="spot case">
+        <h3>spot case</h3>
+        <p>$18</p>
+        <button onclick="showOrder('spot case')">Buy Now</button>
+    </div>
+    <div class="product extra-product">
+        <img src="images/images/bag.jpg" alt="makeup bag">
+        <h3>makeup bag</h3>
+        <p>$28</p>
+        <button onclick="showOrder('makeup bag')">Buy Now</button>
+    </div>
+
+
+</div>
+
+
+<!-- ORDER FORM -->
+
+<div id="orderForm">
+
+    <h2>Place Your Order</h2>
+
+    <p>Selected product: <strong id="selectedProduct"></strong></p>
+
+    <form onsubmit="submitOrder(event)">
+
+        <label>Your Name</label>
+        <input type="text" required placeholder="Enter your name">
+
+        <label>Email</label>
+        <input type="email" required placeholder="Enter your email">
+
+        <label>Phone Number</label>
+        <input type="tel" required placeholder="Enter your phone number">
+
+        <label>Address</label>
+        <textarea required placeholder="Enter delivery address"></textarea>
+
+        <button type="submit">Submit Order</button>
+
+    </form>
+
+</div>
+
+
+<footer>
+    <p>© 2026 Rhode Beauty. All rights reserved.</p>
+</footer>
+
+
+<script>
+
+    function searchProducts() {
+
+        let input = document.getElementById("searchInput").value.toLowerCase();
+
+        let products = document.getElementsByClassName("product");
+
+        for (let i = 0; i < products.length; i++) {
+
+            let name = products[i].getElementsByTagName("h3")[0].textContent.toLowerCase();
+
+            if (input === "") {
+
+                if (products[i].classList.contains("extra-product")) {
+                    products[i].style.display = "none";
+                } else {
+                    products[i].style.display = "block";
+                }
+
+            } else if (name.includes(input)) {
+
+                products[i].style.display = "block";
+
+            } else {
+
+                products[i].style.display = "none";
+
+            }
+        }
+    }
+
+
+    function showOrder(productName) {
+
+        document.getElementById("selectedProduct").textContent = productName;
+
+        document.getElementById("orderForm").style.display = "block";
+
+        document.getElementById("orderForm").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+function submitOrder(event) {
+    event.preventDefault();
+
+    document.getElementById("orderForm").innerHTML = `
+        <div style="text-align:center; padding:40px;">
+            <h2>Thank You for Choosing Rhode! 💗</h2>
+            <p>Your order request has been received.</p>
+            <p>Share your thoughts and let us know about your Rhode exprience!</p>
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>

@@ -191,11 +191,12 @@ footer {
     }
 
     .product {
-        width: 100%;
-        max-width: 100%;
-        padding: 18px;
-        box-sizing: border-box;
-    }
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 400px;
+    padding: 18px;
+    box-sizing: border-box;
+}
 
     .product img {
         height: 250px;
